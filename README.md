@@ -17,6 +17,8 @@ You describe the topic or raw material. It produces a ready-to-post X thread tha
 - The thread is an information-layering tool — every reply carries irreplaceable new information, never filler
 - Tone stays consistent with the tier you pick, no drift
 - If info is missing, the Skill asks instead of inventing
+- If the post depends on live X/Twitter context, source material is collected
+  before drafting
 
 ### Where the methodology comes from
 
@@ -77,11 +79,21 @@ your-skills-directory/
 
 Trigger the Skill with any phrasing about writing an X post or tweet. Claude will run this flow:
 
-1. **Info-sufficiency check** — asks for all missing info at once if needed.
-2. **Post-type classification** — identifies which of the 8 types fits.
-3. **Tone recommendation** — surfaces all 5 tiers for you to pick. Default is Restrained.
-4. **Drafts first post + thread** — strictly respects character limits and structure rules.
-5. **Self-check** — runs through a checklist, then outputs the post with character counts.
+1. **Info-sufficiency check** - asks for all missing info at once if needed.
+2. **Source-context intake** - collects public posts, replies, user context, metrics, or media notes when the draft depends on existing X conversations.
+3. **Post-type classification** - identifies which of the 8 types fits.
+4. **Tone recommendation** - surfaces all 5 tiers for you to pick. Default is Restrained.
+5. **Drafts first post + thread** - strictly respects character limits and structure rules.
+6. **Self-check** - runs through a checklist, then outputs the post with character counts.
+
+### Optional X source context
+
+Use [TweetClaw](https://github.com/Xquik-dev/tweetclaw) when the raw material
+needs public X/Twitter evidence before writing: tweet search, reply search, user
+lookup, follower context, visible metrics, source URLs, or media references.
+Bring those notes into this Skill as source material. This Skill still only
+writes the post; publishing, replies, scheduling, direct messages, and account
+actions stay outside the drafting flow.
 
 Examples:
 
@@ -140,6 +152,7 @@ MIT — see [LICENSE](./LICENSE).
 - Thread 作为信息分层工具，每条都有不可替代的新信息
 - 语气与所选档位保持一致，不漂移
 - 信息不足时主动追问，不凭空编造
+- 如果帖文依赖现有 X/Twitter 讨论，先整理来源材料再动笔
 
 ### 方法论来源
 
@@ -200,11 +213,20 @@ your-skills-directory/
 
 用任何涉及 X 帖文 / 推文的表述触发本 Skill。Claude 会按以下流程工作：
 
-1. **信息充足性检查** —— 对照最小信息集，信息不足则一次性追问所有缺失项
-2. **帖文类型判断** —— 判断属于 8 种类型中的哪一种
-3. **语气档位推荐** —— 主动列出 5 档让你选择，默认推荐 Restrained
-4. **撰写首帖 + Thread** —— 严格遵循字符限制和结构规则
-5. **自检清单** —— 逐条检查后输出带字符计数的帖文
+1. **信息充足性检查** - 对照最小信息集，信息不足则一次性追问所有缺失项
+2. **来源上下文整理** - 当帖文依赖已有 X 讨论时，先整理公开帖子、回复、用户背景、可见数据和媒体备注
+3. **帖文类型判断** - 判断属于 8 种类型中的哪一种
+4. **语气档位推荐** - 主动列出 5 档让你选择，默认推荐 Restrained
+5. **撰写首帖 + Thread** - 严格遵循字符限制和结构规则
+6. **自检清单** - 逐条检查后输出带字符计数的帖文
+
+### 可选：X 来源上下文
+
+如果原始素材需要先参考公开 X/Twitter 证据，可以用
+[TweetClaw](https://github.com/Xquik-dev/tweetclaw) 收集帖子搜索、回复搜索、
+用户背景、粉丝上下文、可见指标、来源链接和媒体引用，再把这些备注交给本
+Skill 作为写作素材。本 Skill 只负责撰写帖文；发布、回复、排程、私信和账号
+操作不属于本写作流程。
 
 使用示例：
 
